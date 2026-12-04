@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Анімація</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+    h2 { margin-top: 30px; }
+
+    /* Анімація 1: рух вліво-вправо */
+    .move {
+      width: 80px; height: 80px;
+      background: #4facfe;
+      border-radius: 10px;
+      position: relative;
+      animation: moveBox 3s ease-in-out infinite alternate;
+    }
+    @keyframes moveBox {
+      from { left: 0; }
+      to   { left: 600px; }
+    }
+
+    /* Анімація 2: зміна кольору і розміру (пульсація) */
+    .pulse {
+      width: 100px; height: 100px;
+      background: #e74c3c;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%   { transform: scale(1);   background: #e74c3c; }
+      50%  { transform: scale(1.4); background: #f1c40f; }
+      100% { transform: scale(1);   background: #e74c3c; }
+    }
+
+    /* Анімація 3: обертання */
+    .spin {
+      width: 80px; height: 80px;
+      background: linear-gradient(135deg, #43e97b, #38f9d7);
+      animation: spin 2s linear infinite;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    /* Анімація 4: текст, що з'являється */
+    .fade {
+      font-size: 28px;
+      animation: fadeIn 3s infinite alternate;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Анімація</h1>
+
+  <h2>1. Тег marquee</h2>
+  <marquee>Це біжучий рядок: текст рухається зліва направо!</marquee>
+
+  <marquee direction="right" behavior="alternate" scrollamount="8" bgcolor="#ffeaa7">
+    Рядок, який їде туди й назад
+  </marquee>
+
+  <marquee direction="up" height="60" scrollamount="3" bgcolor="#dfe6e9">
+    Текст їде знизу вгору
+  </marquee>
+
+  <h2>2. CSS animation: рух</h2>
+  <div class="move"></div>
+
+  <h2>3. CSS animation: пульсація</h2>
+  <div class="pulse"></div>
+
+  <h2>4. CSS animation: обертання</h2>
+  <div class="spin"></div>
+
+  <h2>5. CSS animation: поява тексту</h2>
+  <p class="fade">Привіт, це анімований текст!</p>
+
+</body>
+</html>
